@@ -1,0 +1,892 @@
+<!DOCTYPE html>
+<html lang="th" class="scroll-smooth">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Phichaya Muhamad | Personal Portfolio</title>
+  <meta name="description"
+    content="Personal portfolio of Phichaya Muhamad - Digital Technology in Medicine student at Walailak University seeking an internship opportunity.">
+
+  <!-- Google Fonts: Plus Jakarta Sans & Prompt for English + Thai modern typography -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Prompt:wght@300;400;500;600;700&family=Fira+Code:wght@400;500&display=swap"
+    rel="stylesheet">
+
+  <!-- Tailwind CSS via CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            brand: {
+              teal: '#388087',
+              tealHover: '#2a646a',
+              aqua: '#6FB3B8',
+              ice: '#BADFE7',
+              mint: '#C2EDCE',
+              canvas: '#F6F6F2',
+              darkText: '#1b3236',
+              slateText: '#466266',
+            }
+          },
+          fontFamily: {
+            sans: ['"Plus Jakarta Sans"', 'Prompt', 'sans-serif'],
+            mono: ['"Fira Code"', 'monospace'],
+          },
+          boxShadow: {
+            'soft': '0 10px 30px -5px rgba(56, 128, 135, 0.08)',
+            'card': '0 4px 20px -2px rgba(56, 128, 135, 0.06)',
+            'hover': '0 20px 40px -5px rgba(56, 128, 135, 0.12)',
+            'float': '0 25px 50px -12px rgba(56, 128, 135, 0.16)',
+          }
+        }
+      }
+    }
+  </script>
+
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+
+  <!-- Custom Stylesheet -->
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body
+  class="bg-[#F6F6F2] text-[#1b3236] font-sans antialiased selection:bg-[#BADFE7] selection:text-[#388087] overflow-x-hidden">
+
+  <!-- Ambient Light Graphic Blobs (Airy, Light & Spacious) -->
+  <div class="fixed inset-0 pointer-events-none z-0 overflow-hidden">
+    <div class="ambient-shape shape-1"></div>
+    <div class="ambient-shape shape-2"></div>
+    <div class="ambient-shape shape-3"></div>
+    <div class="grid-subtle"></div>
+  </div>
+
+  <!-- Main Wrapper -->
+  <div class="relative z-10 flex flex-col min-h-screen">
+
+    <!-- Top Navigation Bar -->
+    <header
+      class="sticky top-0 z-50 backdrop-blur-md bg-[#F6F6F2]/80 border-b border-[#BADFE7]/40 transition-all duration-300"
+      id="navbar">
+      <div class="max-w-7xl mx-auto px-6 lg:px-12 h-20 flex items-center justify-between">
+
+        <!-- Logo / Name Brand -->
+        <a href="#home" class="group flex flex-col">
+          <span
+            class="font-extrabold tracking-tight text-xl text-[#388087] group-hover:text-[#2a646a] transition-colors"
+            data-i18n="navBrandName">
+            พิชญา มูหะหมัด
+          </span>
+          <span class="text-xs text-[#466266] font-medium tracking-wide" data-i18n="navBrandSub">Personal
+            Portfolio</span>
+        </a>
+
+        <!-- Desktop Navigation Links -->
+        <nav class="hidden md:flex items-center gap-8">
+          <a href="#home" class="nav-link" data-i18n="navHome">หน้าแรก</a>
+          <a href="#about" class="nav-link" data-i18n="navAbout">เกี่ยวกับฉัน</a>
+          <a href="#projects" class="nav-link" data-i18n="navProjects">ผลงาน</a>
+          <a href="#skills" class="nav-link" data-i18n="navSkills">ทักษะ</a>
+          <a href="#education" class="nav-link" data-i18n="navEducation">การศึกษา</a>
+          <a href="#contact" class="nav-link" data-i18n="navContact">ติดต่อ</a>
+        </nav>
+
+        <!-- CTA & Language Switcher Group -->
+        <div class="hidden sm:flex items-center gap-3">
+
+          <!-- Modern Language Toggle Pill [ TH | EN ] -->
+          <div class="flex items-center bg-white/90 border border-[#BADFE7] rounded-full p-1 shadow-xs"
+            id="langSwitchDesktop">
+            <button type="button" onclick="setLanguage('th')" data-lang-btn="th"
+              class="lang-btn px-2.5 py-1 text-xs font-bold rounded-full transition-all duration-200">
+              TH
+            </button>
+            <button type="button" onclick="setLanguage('en')" data-lang-btn="en"
+              class="lang-btn px-2.5 py-1 text-xs font-bold rounded-full transition-all duration-200">
+              EN
+            </button>
+          </div>
+
+          <a href="#contact"
+            class="inline-flex items-center gap-2 px-5 py-2.5 rounded-full text-sm font-semibold bg-[#388087] text-white hover:bg-[#2a646a] shadow-sm hover:shadow-hover transition-all duration-300 transform hover:-translate-y-0.5">
+            <i data-lucide="send" class="w-4 h-4"></i>
+            <span data-i18n="navCta">ติดต่อฉัน</span>
+          </a>
+        </div>
+
+        <!-- Mobile Menu Toggle Button -->
+        <button id="mobileMenuBtn" aria-label="Toggle navigation menu"
+          class="md:hidden p-2.5 rounded-xl text-[#388087] hover:bg-[#BADFE7]/40 transition-colors">
+          <i data-lucide="menu" class="w-6 h-6" id="menuIcon"></i>
+        </button>
+      </div>
+
+      <!-- Mobile Dropdown Navigation -->
+      <div id="mobileMenu"
+        class="hidden md:hidden px-6 pt-3 pb-6 border-b border-[#BADFE7]/40 bg-[#F6F6F2]/95 backdrop-blur-lg">
+        <div class="flex flex-col gap-3">
+
+          <!-- Mobile Language Switcher Row -->
+          <div class="flex items-center justify-between py-2 border-b border-[#BADFE7]/40">
+            <span class="text-xs font-semibold text-[#466266]" data-i18n="langLabel">ภาษา / Language</span>
+            <div class="flex items-center bg-white border border-[#BADFE7] rounded-full p-1 shadow-xs">
+              <button type="button" onclick="setLanguage('th')" data-lang-btn="th"
+                class="lang-btn px-3 py-1 text-xs font-bold rounded-full transition-all duration-200">
+                TH
+              </button>
+              <button type="button" onclick="setLanguage('en')" data-lang-btn="en"
+                class="lang-btn px-3 py-1 text-xs font-bold rounded-full transition-all duration-200">
+                EN
+              </button>
+            </div>
+          </div>
+
+          <a href="#home" class="mobile-nav-link" data-i18n="navHome">หน้าแรก</a>
+          <a href="#about" class="mobile-nav-link" data-i18n="navAbout">เกี่ยวกับฉัน</a>
+          <a href="#projects" class="mobile-nav-link" data-i18n="navProjects">ผลงาน</a>
+          <a href="#skills" class="mobile-nav-link" data-i18n="navSkills">ทักษะ</a>
+          <a href="#education" class="mobile-nav-link" data-i18n="navEducation">การศึกษา</a>
+          <a href="#contact" class="mobile-nav-link" data-i18n="navContact">ติดต่อ</a>
+
+          <div class="pt-2">
+            <a href="#contact"
+              class="w-full flex items-center justify-center gap-2 py-3 rounded-xl bg-[#388087] text-white font-semibold text-sm">
+              <i data-lucide="send" class="w-4 h-4"></i>
+              <span data-i18n="navCta">ติดต่อฉัน</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- HERO SECTION: Floating 3D Depth Layout Inspired by Reference Image -->
+    <section id="home" class="relative pt-12 pb-16 lg:pt-20 lg:pb-28 overflow-hidden">
+      <div class="max-w-7xl mx-auto px-6 lg:px-12">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-8 items-center">
+
+          <!-- Hero Text Content (Left Column) -->
+          <div class="lg:col-span-7 flex flex-col items-start space-y-6 z-10">
+
+            <!-- Greeting tag -->
+            <div
+              class="inline-flex items-center gap-2 px-4 py-1.5 rounded-2xl bg-[#6FB3B8]/20 border border-[#6FB3B8]/30 text-[#388087] text-xs sm:text-sm font-bold tracking-wide shadow-sm">
+              <span data-i18n="heroGreeting">สวัสดีค่ะ</span>
+            </div>
+
+            <!-- Big Prominent Name Heading -->
+            <div class="space-y-2">
+              <h1 class="text-4xl sm:text-6xl lg:text-7xl font-extrabold text-[#1b3236] tracking-tight leading-[1.1]"
+                data-i18n="heroName">
+                พิชญา <span class="text-[#388087]">มูหะหมัด</span>
+              </h1>
+              <p class="text-lg sm:text-2xl font-semibold text-[#6FB3B8]" data-i18n="heroSubtitle">
+                นักศึกษาเทคโนโลยีดิจิทัลทางการแพทย์
+              </p>
+            </div>
+
+            <!-- Humble, Clear, Honest Overview Paragraph -->
+            <p class="text-base sm:text-lg text-[#466266] leading-relaxed max-w-xl font-normal" data-i18n="heroDesc">
+              สวัสดีค่ะ ดิฉัน <strong>พิชญา มูหะหมัด</strong> นักศึกษาชั้นปีที่ 3 สาขาเทคโนโลยีดิจิทัลทางการแพทย์
+              <strong class="text-[#388087] font-semibold">มหาวิทยาลัยวลัยลักษณ์</strong>
+              กำลังมองหาโอกาสฝึกงานเพื่อเรียนรู้การทำงานจริงจากทีมงานมืออาชีพ
+              และนำทักษะด้านระบบข้อมูลและการพัฒนาเทคโนโลยีมาช่วยสนับสนุนงาน
+            </p>
+
+            <!-- Action Buttons -->
+            <div class="flex flex-wrap items-center gap-4 pt-2 w-full sm:w-auto">
+              <a href="#contact"
+                class="px-8 py-3.5 rounded-full bg-[#388087] text-white font-semibold shadow-soft hover:bg-[#2a646a] hover:shadow-hover transition-all duration-300 flex items-center justify-center gap-2 group w-full sm:w-auto">
+                <span data-i18n="heroContactBtn">ติดต่อฉัน</span>
+                <i data-lucide="arrow-right" class="w-4 h-4 group-hover:translate-x-1 transition-transform"></i>
+              </a>
+
+              <a href="#projects"
+                class="px-8 py-3.5 rounded-full bg-white border border-[#BADFE7] text-[#388087] font-semibold hover:bg-[#BADFE7]/20 shadow-sm transition-all duration-300 flex items-center justify-center gap-2 w-full sm:w-auto">
+                <i data-lucide="folder" class="w-4 h-4"></i>
+                <span data-i18n="heroProjectsBtn">ดูผลงาน</span>
+              </a>
+
+              <button onclick="copyEmailToClipboard()"
+                class="p-3.5 rounded-full bg-white border border-[#BADFE7] text-[#388087] hover:bg-[#BADFE7]/30 transition-colors shadow-sm"
+                title="Copy email address" id="copyEmailBtn">
+                <i data-lucide="copy" class="w-5 h-5"></i>
+              </button>
+            </div>
+
+          </div>
+
+          <!-- Hero Image with 3D Dimensional Floating Backdrop (Right Column) -->
+          <div class="lg:col-span-5 relative flex justify-center items-end">
+            <div class="hero-portrait-frame">
+
+              <!-- Floating Cutout Photo (Standing on clean airy canvas) -->
+              <div class="hero-image-wrapper">
+                <img src="assets/profile-cutout.png" alt="Phichaya Muhamad" class="hero-cutout-img">
+              </div>
+
+              <!-- Floating Micro-Badge on photo: It's me (Continuous Twinkle & Sparkle) -->
+              <div
+                class="hero-floating-badge absolute top-14 -left-3 z-20 px-4 py-1.5 rounded-full bg-white/95 backdrop-blur-md border border-[#BADFE7] flex items-center gap-1.5 text-xs font-bold text-[#388087]">
+                <i data-lucide="sparkles" class="w-3.5 h-3.5 sparkle-icon"></i>
+                <span data-i18n="photoBadge">It's me</span>
+              </div>
+
+            </div>
+          </div>
+
+        </div>
+
+        <!-- FLOATING OVERVIEW RIBBON (Matching reference image floating pill bar) -->
+        <div class="mt-10 sm:mt-12 relative z-20 max-w-5xl mx-auto">
+          <div
+            class="bg-white/95 backdrop-blur-lg rounded-3xl p-5 sm:p-7 border border-[#BADFE7] shadow-float grid grid-cols-2 md:grid-cols-4 gap-6 items-center text-center">
+
+            <!-- Item 1: University -->
+            <div class="space-y-1 border-r border-[#BADFE7]/40 last:border-r-0">
+              <div class="text-xs uppercase tracking-wider text-[#7E9599] font-bold" data-i18n="ribbonUnivTitle">
+                สถาบันการศึกษา</div>
+              <div class="font-bold text-[#1b3236] text-sm sm:text-base" data-i18n="ribbonUnivName">
+                มหาวิทยาลัยวลัยลักษณ์</div>
+              <div class="text-[11px] text-[#466266]" data-i18n="ribbonUnivDesc">สำนักวิชาสารสนเทศศาสตร์</div>
+            </div>
+
+            <!-- Item 2: Field of Study -->
+            <div class="space-y-1 border-r border-[#BADFE7]/40 last:border-r-0">
+              <div class="text-xs uppercase tracking-wider text-[#7E9599] font-bold" data-i18n="ribbonDegreeTitle">
+                หลักสูตร / สาขาวิชา</div>
+              <div class="font-bold text-[#1b3236] text-sm sm:text-base" data-i18n="ribbonDegreeName">วท.บ.
+                เทคโนโลยีดิจิทัลทางการแพทย์</div>
+              <div class="text-[11px] text-[#466266]" data-i18n="ribbonDegreeDesc">นักศึกษาชั้นปีที่ 3</div>
+            </div>
+
+            <!-- Item 3: Academic Standing -->
+            <div class="space-y-1 border-r border-[#BADFE7]/40 last:border-r-0">
+              <div class="text-xs uppercase tracking-wider text-[#7E9599] font-bold" data-i18n="ribbonGpaTitle">
+                ผลการเรียนสะสม</div>
+              <div class="font-extrabold text-[#388087] text-lg sm:text-xl" data-i18n="ribbonGpaVal">GPAX 3.87</div>
+              <div class="text-[11px] text-emerald-600 font-semibold" data-i18n="ribbonGpaDesc">ผลการเรียนระดับดีเด่น
+              </div>
+            </div>
+
+            <!-- Item 4: Target Status -->
+            <div class="space-y-1">
+              <div class="text-xs uppercase tracking-wider text-[#7E9599] font-bold" data-i18n="ribbonStatusTitle">
+                สถานะการเปิดรับ</div>
+              <div
+                class="inline-flex items-center px-3.5 py-1 rounded-full bg-[#C2EDCE]/70 text-[#205232] text-xs font-bold">
+                <span data-i18n="ribbonStatusBadge">เปิดรับโอกาสฝึกงาน</span>
+              </div>
+              <div class="text-[11px] text-[#466266]" data-i18n="ribbonStatusDesc">ด้านข้อมูลและเทคโนโลยี</div>
+            </div>
+
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- SECTION: ABOUT ME (Spacious, Airy, Humble & Clear) -->
+    <section id="about" class="py-20 bg-white/60 border-y border-[#BADFE7]/40 relative">
+      <div class="max-w-7xl mx-auto px-6 lg:px-12">
+
+        <div class="max-w-3xl mx-auto text-center mb-14 space-y-3">
+          <div
+            class="inline-block px-3.5 py-1 rounded-full text-xs font-bold tracking-wider uppercase bg-[#BADFE7]/40 text-[#388087]"
+            data-i18n="aboutBadge">
+            เกี่ยวกับฉัน
+          </div>
+          <h2 class="text-3xl sm:text-4xl font-extrabold text-[#1b3236] tracking-tight" data-i18n="aboutTitle">
+            ผู้เรียนรู้ที่มุ่งมั่นในจุดบรรจบของการแพทย์และเทคโนโลยี
+          </h2>
+          <p class="text-[#466266] text-base leading-relaxed" data-i18n="aboutDesc">
+            ดิฉันเป็นนักศึกษาชั้นปีที่ 3 สาขาเทคโนโลยีดิจิทัลทางการแพทย์ มหาวิทยาลัยวลัยลักษณ์
+            การเรียนการสอนครอบคลุมทั้งวิทยาการคอมพิวเตอร์ ระบบฐานข้อมูล และเทคโนโลยีสุขภาพ
+            มีความพร้อมในการเรียนรู้สิ่งใหม่ ปรับตัวเร็ว
+            และตั้งใจทำงานในฐานะนักศึกษาฝึกงานเพื่อนำความรู้มาสร้างประโยชน์จริง
+          </p>
+        </div>
+
+        <!-- 3 Simple Pillars -->
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+
+          <div class="feature-card group">
+            <div
+              class="w-12 h-12 rounded-2xl bg-[#BADFE7]/50 border border-[#BADFE7] flex items-center justify-center text-[#388087] mb-5 group-hover:scale-105 transition-transform">
+              <i data-lucide="book-open" class="w-6 h-6"></i>
+            </div>
+            <h3 class="text-lg font-bold text-[#1b3236] mb-2" data-i18n="pillar1Title">พื้นฐานด้านวิชาการ</h3>
+            <p class="text-[#466266] text-sm leading-relaxed" data-i18n="pillar1Desc">
+              ศึกษาด้านระบบฐานข้อมูล (SQL, PostgreSQL) การเขียนโปรแกรมภาษา Python และ TypeScript
+              รวมถึงหลักการเทคโนโลยีสุขภาพดิจิทัล พร้อมผลการเรียนสะสม 3.87
+            </p>
+          </div>
+
+          <div class="feature-card group">
+            <div
+              class="w-12 h-12 rounded-2xl bg-[#C2EDCE]/60 border border-[#C2EDCE] flex items-center justify-center text-[#205232] mb-5 group-hover:scale-105 transition-transform">
+              <i data-lucide="code-2" class="w-6 h-6"></i>
+            </div>
+            <h3 class="text-lg font-bold text-[#1b3236] mb-2" data-i18n="pillar2Title">ประสบการณ์จากโครงงาน</h3>
+            <p class="text-[#466266] text-sm leading-relaxed" data-i18n="pillar2Desc">
+              มีประสบการณ์พัฒนาโครงงานวิจัยมหาวิทยาลัยเกี่ยวกับการประมวลผลข้อมูลเซนเซอร์ ท่อส่งข้อมูลอัตโนมัติ
+              และการพัฒนาเว็บแอปพลิเคชันสำหรับจัดการงานวิจัยคลินิก
+            </p>
+          </div>
+
+          <div class="feature-card group">
+            <div
+              class="w-12 h-12 rounded-2xl bg-[#BADFE7]/50 border border-[#BADFE7] flex items-center justify-center text-[#388087] mb-5 group-hover:scale-105 transition-transform">
+              <i data-lucide="compass" class="w-6 h-6"></i>
+            </div>
+            <h3 class="text-lg font-bold text-[#1b3236] mb-2" data-i18n="pillar3Title">กระตือรือร้นและพร้อมเรียนรู้</h3>
+            <p class="text-[#466266] text-sm leading-relaxed" data-i18n="pillar3Desc">
+              มุ่งมั่นที่จะเข้ารับการฝึกงานเพื่อเรียนรู้แนวปฏิบัติมาตรฐานระดับองค์กร ร่วมงานกับพี่ๆ ในทีม
+              และช่วยเหลืองานอย่างเต็มกำลังความสามารถ
+            </p>
+          </div>
+
+        </div>
+
+      </div>
+    </section>
+
+    <!-- SECTION: PROJECTS (Where technical details cleanly live) -->
+    <section id="projects" class="py-24 relative">
+      <div class="max-w-7xl mx-auto px-6 lg:px-12">
+
+        <div class="max-w-3xl mb-16 space-y-3">
+          <div
+            class="inline-block px-3.5 py-1 rounded-full text-xs font-bold tracking-wider uppercase bg-[#BADFE7]/40 text-[#388087]"
+            data-i18n="projectsBadge">
+            ผลงานและโครงงานวิชาการ
+          </div>
+          <h2 class="text-3xl sm:text-4xl font-extrabold text-[#1b3236] tracking-tight" data-i18n="projectsTitle">
+            โครงงานและประสบการณ์ปฏิบัติการ
+          </h2>
+          <p class="text-[#466266] text-base" data-i18n="projectsDesc">
+            รายละเอียดผลงานวิจัยหลักและการพัฒนาระบบซอฟต์แวร์ระหว่างศึกษาที่มหาวิทยาลัยวลัยลักษณ์
+          </p>
+        </div>
+
+        <div class="space-y-12">
+
+          <!-- PROJECT 1: Major Research Project -->
+          <div
+            class="project-card group bg-white rounded-3xl p-8 sm:p-10 border border-[#BADFE7]/80 shadow-card hover:shadow-hover transition-all duration-300">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+
+              <div class="lg:col-span-7 space-y-4">
+                <div class="flex flex-wrap items-center gap-2.5">
+                  <span class="px-3 py-1 rounded-full text-xs font-bold bg-[#BADFE7]/60 text-[#388087]"
+                    data-i18n="project1Badge">
+                    โครงงานวิจัยหลัก
+                  </span>
+                  <span class="px-3 py-1 rounded-full text-xs font-semibold bg-gray-100 text-gray-600"
+                    data-i18n="project1Univ">
+                    มหาวิทยาลัยวลัยลักษณ์
+                  </span>
+                </div>
+
+                <h3
+                  class="text-2xl font-extrabold text-[#1b3236] group-hover:text-[#388087] transition-colors leading-snug"
+                  data-i18n="project1Title">
+                  Development of an Early Detection System for PM2.5 Induced Allergic Rhinitis Exacerbation Using
+                  Ensemble Machine Learning and Physiological Signals
+                </h3>
+
+                <p class="text-[#466266] text-sm sm:text-base leading-relaxed" data-i18n="project1Desc">
+                  ทำการศึกษาวิจัยเพื่อบูรณาการข้อมูลสัญญาณสรีรวิทยาร่วมกับข้อมูลคลินิกและสภาพแวดล้อมจากกลุ่มตัวอย่าง 36
+                  ราย เพื่อรองรับการศึกษาโรคจมูกอักเสบจากภูมิแพ้
+                </p>
+
+                <ul class="space-y-2.5 text-sm text-[#466266] pt-1">
+                  <li class="flex items-start gap-2.5">
+                    <i data-lucide="check" class="w-4 h-4 text-[#388087] shrink-0 mt-1"></i>
+                    <span
+                      data-i18n="project1Bullet1">พัฒนาระบบท่อส่งข้อมูลแบบครบวงจรและจัดระเบียบชุดข้อมูลสัญญาณสรีรวิทยา
+                      (HRV, EDA) ร่วมกับข้อมูลคลินิกและสภาพแวดล้อมจากผู้เข้าร่วม 36 ราย</span>
+                  </li>
+                  <li class="flex items-start gap-2.5">
+                    <i data-lucide="check" class="w-4 h-4 text-[#388087] shrink-0 mt-1"></i>
+                    <span data-i18n="project1Bullet2">ประมวลผลและทำความสะอาดสัญญาณสรีรวิทยาอัตโนมัติด้วย Python (Pandas,
+                      NumPy, NeuroKit2) เพื่อสร้างชุดข้อมูลมาตรฐาน</span>
+                  </li>
+                  <li class="flex items-start gap-2.5">
+                    <i data-lucide="check" class="w-4 h-4 text-[#388087] shrink-0 mt-1"></i>
+                    <span data-i18n="project1Bullet3">พัฒนา ฝึกฝน และประเมินโมเดล Machine Learning แบบ Ensemble
+                      (LightGBM, XGBoost, CatBoost) จากฟีเจอร์สรีรวิทยาที่สกัดได้</span>
+                  </li>
+                </ul>
+
+                <div class="pt-3">
+                  <div class="text-xs font-bold uppercase tracking-wider text-[#7E9599] mb-2"
+                    data-i18n="project1StackLabel">เครื่องมือและเทคโนโลยีที่ใช้</div>
+                  <div class="flex flex-wrap gap-2">
+                    <span class="tech-tag">Python</span>
+                    <span class="tech-tag">Pandas</span>
+                    <span class="tech-tag">NumPy</span>
+                    <span class="tech-tag">NeuroKit2</span>
+                    <span class="tech-tag">Scikit-learn</span>
+                    <span class="tech-tag">LightGBM</span>
+                    <span class="tech-tag">XGBoost</span>
+                    <span class="tech-tag">CatBoost</span>
+                  </div>
+                </div>
+
+              </div>
+
+              <!-- Right: Project Summary Box -->
+              <div class="lg:col-span-5 bg-[#F6F6F2] rounded-2xl p-6 border border-[#BADFE7] space-y-4">
+                <div class="flex items-center justify-between pb-3 border-b border-[#BADFE7]">
+                  <span class="text-xs font-bold text-[#388087] uppercase tracking-wider flex items-center gap-1.5">
+                    <i data-lucide="file-text" class="w-4 h-4"></i>
+                    <span data-i18n="project1Overview">ข้อมูลสรุปโครงงาน</span>
+                  </span>
+                  <span class="text-xs font-semibold text-[#6FB3B8]" data-i18n="project1Participants">กลุ่มตัวอย่าง 36
+                    ราย</span>
+                </div>
+
+                <div class="space-y-2.5 text-xs text-[#466266]">
+                  <div class="flex justify-between py-1.5 border-b border-[#BADFE7]/40">
+                    <span class="font-medium text-[#7E9599]" data-i18n="project1DomainLabel">ขอบเขต:</span>
+                    <span class="font-semibold text-[#1b3236]"
+                      data-i18n="project1DomainVal">ข้อมูลสุขภาพดิจิทัลและสภาพแวดล้อม</span>
+                  </div>
+                  <div class="flex justify-between py-1.5 border-b border-[#BADFE7]/40">
+                    <span class="font-medium text-[#7E9599]" data-i18n="project1SignalLabel">สัญญาณที่ใช้:</span>
+                    <span class="font-semibold text-[#1b3236]" data-i18n="project1SignalVal">สัญญาณ HRV, EDA และค่า
+                      PM2.5</span>
+                  </div>
+                  <div class="flex justify-between py-1.5 border-b border-[#BADFE7]/40">
+                    <span class="font-medium text-[#7E9599]" data-i18n="project1AlgoLabel">โมเดลที่ใช้:</span>
+                    <span class="font-semibold text-[#1b3236]">LightGBM, XGBoost, CatBoost</span>
+                  </div>
+
+                </div>
+              </div>
+
+            </div>
+          </div>
+
+          <!-- PROJECT 2: System Development Project -->
+          <div
+            class="project-card group bg-white rounded-3xl p-8 sm:p-10 border border-[#BADFE7]/80 shadow-card hover:shadow-hover transition-all duration-300">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+
+              <div class="lg:col-span-7 space-y-4">
+                <div class="flex flex-wrap items-center gap-2.5">
+                  <span class="px-3 py-1 rounded-full text-xs font-bold bg-[#C2EDCE]/70 text-[#205232]"
+                    data-i18n="project2Badge">
+                    การพัฒนาระบบ
+                  </span>
+                  <span class="px-3 py-1 rounded-full text-xs font-semibold bg-gray-100 text-gray-600"
+                    data-i18n="project2SubBadge">
+                    เว็บแอปพลิเคชันและฐานข้อมูล
+                  </span>
+                </div>
+
+                <h3
+                  class="text-2xl font-extrabold text-[#1b3236] group-hover:text-[#388087] transition-colors leading-snug"
+                  data-i18n="project2Title">
+                  เว็บแอปพลิเคชัน Full-Stack จัดการท่อส่งข้อมูลและติดตามผู้เข้าร่วมงานวิจัยคลินิก
+                </h3>
+
+                <p class="text-[#466266] text-sm sm:text-base leading-relaxed" data-i18n="project2Desc">
+                  พัฒนาเว็บแพลตฟอร์มรวบรวมข้อมูลและติดตามกลุ่มตัวอย่าง
+                  เพื่อสนับสนุนขั้นตอนงานวิจัยทางคลินิกแบบหลายขั้นตอนและการจัดการเวชระเบียน
+                </p>
+
+                <ul class="space-y-2.5 text-sm text-[#466266] pt-1">
+                  <li class="flex items-start gap-2.5">
+                    <i data-lucide="check" class="w-4 h-4 text-[#388087] shrink-0 mt-1"></i>
+                    <span data-i18n="project2Bullet1">พัฒนาเว็บแอปพลิเคชันแบบ Full-Stack เพื่อรวบรวมข้อมูล
+                      จัดการเวชระเบียนผู้เข้าร่วม และติดตามความคืบหน้าในแต่ละขั้นตอนของการวิจัย</span>
+                  </li>
+                  <li class="flex items-start gap-2.5">
+                    <i data-lucide="check" class="w-4 h-4 text-[#388087] shrink-0 mt-1"></i>
+                    <span data-i18n="project2Bullet2">สร้างเวิร์กโฟลว์ซิงค์ข้อมูลอัตโนมัติเชื่อมต่อระหว่าง
+                      Supabase (PostgreSQL), Google Sheets และ Cloud Storage
+                      เพื่อรองรับการบันทึกสัญญาณชีพและการสำรองข้อมูลส่วนกลาง</span>
+                  </li>
+                  <li class="flex items-start gap-2.5">
+                    <i data-lucide="check" class="w-4 h-4 text-[#388087] shrink-0 mt-1"></i>
+                    <span data-i18n="project2Bullet3">กำหนด Schema ข้อมูลและกฎการตรวจสอบความถูกต้อง (Validation Rules)
+                      ที่เป็นมาตรฐาน เพื่อลดข้อผิดพลาดจากการกรอกข้อมูล และเตรียมชุดข้อมูลที่มีโครงสร้างสำหรับการพัฒนา
+                      Machine Learning ในอนาคต</span>
+                  </li>
+                </ul>
+
+                <div class="pt-3">
+                  <div class="text-xs font-bold uppercase tracking-wider text-[#7E9599] mb-2"
+                    data-i18n="project2StackLabel">เครื่องมือและเทคโนโลยีที่ใช้</div>
+                  <div class="flex flex-wrap gap-2">
+                    <span class="tech-tag">React</span>
+                    <span class="tech-tag">TypeScript</span>
+                    <span class="tech-tag">Node.js</span>
+                    <span class="tech-tag">Supabase (PostgreSQL)</span>
+                    <span class="tech-tag">Google Apps Script</span>
+                    <span class="tech-tag">Vercel</span>
+                  </div>
+                </div>
+
+              </div>
+
+              <!-- Right: System Summary Box -->
+              <div class="lg:col-span-5 bg-[#F6F6F2] rounded-2xl p-6 border border-[#BADFE7] space-y-4">
+                <div class="flex items-center justify-between pb-3 border-b border-[#BADFE7]">
+                  <span class="text-xs font-bold text-[#388087] uppercase tracking-wider flex items-center gap-1.5">
+                    <i data-lucide="layers" class="w-4 h-4"></i>
+                    <span data-i18n="project2Overview">ภาพรวมระบบ</span>
+                  </span>
+                  <span class="text-xs font-semibold text-emerald-600" data-i18n="project2Status">พร้อมใช้งานจริง</span>
+                </div>
+
+                <div class="space-y-2.5 text-xs text-[#466266]">
+                  <div class="flex justify-between py-1.5 border-b border-[#BADFE7]/40">
+                    <span class="font-medium text-[#7E9599]" data-i18n="project2FrontendLabel">ส่วนหน้า
+                      (Frontend):</span>
+                    <span class="font-semibold text-[#1b3236]">React, TypeScript</span>
+                  </div>
+                  <div class="flex justify-between py-1.5 border-b border-[#BADFE7]/40">
+                    <span class="font-medium text-[#7E9599]"
+                      data-i18n="project2BackendLabel">ส่วนหลังและฐานข้อมูล:</span>
+                    <span class="font-semibold text-[#1b3236]">Node.js, Supabase (PostgreSQL)</span>
+                  </div>
+                  <div class="flex justify-between py-1.5 border-b border-[#BADFE7]/40">
+                    <span class="font-medium text-[#7E9599]" data-i18n="project2AutomationLabel">ระบบอัตโนมัติ:</span>
+                    <span class="font-semibold text-[#1b3236]" data-i18n="project2AutomationVal">Google Apps Script &
+                      ซิงค์คลาวด์</span>
+                  </div>
+                  <div class="flex justify-between py-1.5">
+                    <span class="font-medium text-[#7E9599]" data-i18n="project2DeployLabel">การติดตั้งระบบ:</span>
+                    <span class="font-semibold text-[#388087]" data-i18n="project2DeployVal">แพลตฟอร์ม Vercel</span>
+                  </div>
+                </div>
+              </div>
+
+            </div>
+          </div>
+
+        </div>
+
+      </div>
+    </section>
+
+    <!-- SECTION: SKILLS (Neat, honest student skills overview) -->
+    <section id="skills" class="py-20 bg-white/60 border-y border-[#BADFE7]/40 relative">
+      <div class="max-w-7xl mx-auto px-6 lg:px-12">
+
+        <div class="text-center max-w-3xl mx-auto mb-14 space-y-3">
+          <div
+            class="inline-block px-3.5 py-1 rounded-full text-xs font-bold tracking-wider uppercase bg-[#BADFE7]/40 text-[#388087]"
+            data-i18n="skillsBadge">
+            ทักษะทางเทคนิค
+          </div>
+          <h2 class="text-3xl sm:text-4xl font-extrabold text-[#1b3236] tracking-tight" data-i18n="skillsTitle">
+            เครื่องมือและความสามารถทางเทคนิค
+          </h2>
+          <p class="text-[#466266] text-base" data-i18n="skillsDesc">
+            เครื่องมือและเทคโนโลยีที่ได้ศึกษาและประยุกต์ใช้ในการเรียนและโครงงานวิจัย
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+
+          <!-- Category 1: Languages -->
+          <div class="skill-category-card">
+            <div class="flex items-center gap-3 mb-4">
+              <div class="w-9 h-9 rounded-xl bg-[#388087]/10 text-[#388087] flex items-center justify-center">
+                <i data-lucide="code" class="w-4 h-4"></i>
+              </div>
+              <h3 class="font-bold text-sm text-[#1b3236]" data-i18n="skillsLangTitle">ภาษาโปรแกรมมิ่ง</h3>
+            </div>
+            <ul class="space-y-2 text-xs font-medium text-[#466266]">
+              <li class="p-2 rounded-lg bg-[#F6F6F2] flex justify-between items-center">
+                <span>Python</span>
+                <span class="text-[#388087] font-semibold" data-i18n="skillsLangPrimary">ภาษาหลัก</span>
+              </li>
+              <li class="p-2 rounded-lg bg-[#F6F6F2] flex justify-between items-center">
+                <span>SQL</span>
+                <span class="text-[#388087] font-semibold" data-i18n="skillsLangQueries">คำสั่งฐานข้อมูล</span>
+              </li>
+              <li class="p-2 rounded-lg bg-[#F6F6F2] flex justify-between items-center">
+                <span>TypeScript</span>
+                <span class="text-[#7E9599]" data-i18n="skillsLangFrontend">พัฒนาเว็บ</span>
+              </li>
+              <li class="p-2 rounded-lg bg-[#F6F6F2] flex justify-between items-center">
+                <span>JavaScript</span>
+                <span class="text-[#7E9599]" data-i18n="skillsLangWeb">สคริปต์เว็บ</span>
+              </li>
+            </ul>
+          </div>
+
+          <!-- Category 2: Databases & Pipelines -->
+          <div class="skill-category-card">
+            <div class="flex items-center gap-3 mb-4">
+              <div class="w-9 h-9 rounded-xl bg-[#6FB3B8]/20 text-[#388087] flex items-center justify-center">
+                <i data-lucide="database" class="w-4 h-4"></i>
+              </div>
+              <h3 class="font-bold text-sm text-[#1b3236]" data-i18n="skillsDataTitle">ระบบข้อมูลและฐานข้อมูล</h3>
+            </div>
+            <ul class="space-y-2 text-xs font-medium text-[#466266]">
+              <li class="p-2 rounded-lg bg-[#F6F6F2]">PostgreSQL & MySQL</li>
+              <li class="p-2 rounded-lg bg-[#F6F6F2]">Supabase & Firebase</li>
+              <li class="p-2 rounded-lg bg-[#F6F6F2]">ETL / Data Pipelines</li>
+              <li class="p-2 rounded-lg bg-[#F6F6F2]">Data Preprocessing</li>
+              <li class="p-2 rounded-lg bg-[#F6F6F2]">Google Apps Script</li>
+            </ul>
+          </div>
+
+          <!-- Category 3: Machine Learning & Libraries -->
+          <div class="skill-category-card">
+            <div class="flex items-center gap-3 mb-4">
+              <div class="w-9 h-9 rounded-xl bg-[#C2EDCE]/70 text-[#205232] flex items-center justify-center">
+                <i data-lucide="cpu" class="w-4 h-4"></i>
+              </div>
+              <h3 class="font-bold text-sm text-[#1b3236]" data-i18n="skillsMlTitle">การเรียนรู้ของเครื่อง (ML)</h3>
+            </div>
+            <ul class="space-y-2 text-xs font-medium text-[#466266]">
+              <li class="p-2 rounded-lg bg-[#F6F6F2]">Pandas & NumPy</li>
+              <li class="p-2 rounded-lg bg-[#F6F6F2]">Scikit-learn</li>
+              <li class="p-2 rounded-lg bg-[#F6F6F2]">PyTorch & TensorFlow</li>
+              <li class="p-2 rounded-lg bg-[#F6F6F2]">LightGBM & XGBoost</li>
+              <li class="p-2 rounded-lg bg-[#F6F6F2]">NeuroKit2</li>
+            </ul>
+          </div>
+
+          <!-- Category 4: Web & Tools -->
+          <div class="skill-category-card">
+            <div class="flex items-center gap-3 mb-4">
+              <div class="w-9 h-9 rounded-xl bg-[#BADFE7]/50 text-[#388087] flex items-center justify-center">
+                <i data-lucide="wrench" class="w-4 h-4"></i>
+              </div>
+              <h3 class="font-bold text-sm text-[#1b3236]" data-i18n="skillsWebTitle">การพัฒนาเว็บและเครื่องมือ</h3>
+            </div>
+            <ul class="space-y-2 text-xs font-medium text-[#466266]">
+              <li class="p-2 rounded-lg bg-[#F6F6F2]">React & Node.js</li>
+              <li class="p-2 rounded-lg bg-[#F6F6F2]">Git & GitHub</li>
+              <li class="p-2 rounded-lg bg-[#F6F6F2]">Vercel Deployment</li>
+              <li class="p-2 rounded-lg bg-[#F6F6F2]">Google Cloud</li>
+            </ul>
+          </div>
+
+        </div>
+
+      </div>
+    </section>
+
+    <!-- SECTION: EDUCATION -->
+    <section id="education" class="py-20 relative">
+      <div class="max-w-7xl mx-auto px-6 lg:px-12">
+        <div class="max-w-4xl mx-auto">
+
+          <div class="text-center mb-10 space-y-2">
+            <div
+              class="inline-block px-3.5 py-1 rounded-full text-xs font-bold tracking-wider uppercase bg-[#BADFE7]/40 text-[#388087]"
+              data-i18n="eduBadge">
+              ข้อมูลการศึกษา
+            </div>
+            <h2 class="text-3xl font-extrabold text-[#1b3236]" data-i18n="eduTitle">ประวัติการศึกษาและผลการเรียน</h2>
+          </div>
+
+          <div
+            class="bg-white rounded-3xl p-8 sm:p-10 border border-[#BADFE7] shadow-soft flex flex-col md:flex-row items-center justify-between gap-8">
+
+            <div class="flex items-start gap-5">
+              <div
+                class="w-14 h-14 rounded-2xl bg-gradient-to-tr from-[#388087] to-[#6FB3B8] text-white flex items-center justify-center shrink-0 shadow-sm">
+                <i data-lucide="graduation-cap" class="w-7 h-7"></i>
+              </div>
+              <div class="space-y-1.5">
+                <div class="flex items-center gap-3">
+                  <h3 class="text-xl sm:text-2xl font-bold text-[#1b3236]" data-i18n="eduUniv">มหาวิทยาลัยวลัยลักษณ์
+                  </h3>
+                  <span class="text-xs px-2.5 py-0.5 rounded-full font-semibold bg-[#C2EDCE] text-[#205232]"
+                    data-i18n="eduYear">นักศึกษาชั้นปีที่ 3</span>
+                </div>
+                <p class="text-sm font-semibold text-[#388087]" data-i18n="eduDegree">
+                  วิทยาศาสตรบัณฑิต (วท.บ.) สาขาเทคโนโลยีดิจิทัลทางการแพทย์
+                </p>
+                <p class="text-xs text-[#7E9599]" data-i18n="eduDesc">
+                  บูรณาการวิทยาการคอมพิวเตอร์ ระบบข้อมูล และเทคโนโลยีชีวการแพทย์
+                </p>
+              </div>
+            </div>
+
+            <!-- GPA Card -->
+            <div class="bg-[#F6F6F2] p-5 rounded-2xl border border-[#BADFE7] text-center min-w-[170px] shrink-0">
+              <div class="text-xs font-bold uppercase tracking-wider text-[#7E9599] mb-1" data-i18n="eduGpaTitle">
+                ผลการเรียนเฉลี่ยสะสม</div>
+              <div class="text-3xl sm:text-4xl font-extrabold text-[#388087]">3.87</div>
+              <div class="text-[11px] font-semibold text-emerald-600 mt-1 flex items-center justify-center gap-1">
+                <i data-lucide="check" class="w-3.5 h-3.5"></i> <span
+                  data-i18n="eduGpaDesc">ผลการเรียนระดับดีเด่น</span>
+              </div>
+            </div>
+
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION: CONTACT & CONNECT -->
+    <section id="contact" class="py-20 bg-white/60 border-t border-[#BADFE7]/40 relative">
+      <div class="max-w-7xl mx-auto px-6 lg:px-12">
+
+        <div
+          class="max-w-4xl mx-auto bg-white rounded-3xl border border-[#BADFE7] shadow-card p-8 sm:p-12 relative overflow-hidden">
+
+          <div class="grid grid-cols-1 md:grid-cols-12 gap-10">
+
+            <div class="md:col-span-5 space-y-5">
+              <div
+                class="inline-block px-3.5 py-1 rounded-full text-xs font-bold tracking-wider uppercase bg-[#C2EDCE]/70 text-[#205232]"
+                data-i18n="contactBadge">
+                ติดต่อ
+              </div>
+
+              <h2 class="text-2xl sm:text-3xl font-extrabold text-[#1b3236] leading-tight" data-i18n="contactTitle">
+                ติดต่อสอบถามหรือพูดคุย
+              </h2>
+
+              <p class="text-sm text-[#466266] leading-relaxed" data-i18n="contactDesc">
+                ดิฉันมีความสนใจในโอกาสฝึกงานเพื่อเรียนรู้และร่วมงานกับทีม
+                สามารถติดต่อดิฉันได้โดยตรงผ่านอีเมลหรือโทรศัพท์
+              </p>
+
+              <div class="space-y-3 pt-2">
+
+                <a href="mailto:phichaya5366@gmail.com"
+                  class="flex items-center gap-3 p-3 rounded-xl hover:bg-[#F6F6F2] transition-colors group">
+                  <div
+                    class="w-9 h-9 rounded-xl bg-[#BADFE7]/40 text-[#388087] flex items-center justify-center group-hover:scale-105 transition-transform">
+                    <i data-lucide="mail" class="w-4 h-4"></i>
+                  </div>
+                  <div>
+                    <div class="text-[11px] text-[#7E9599]" data-i18n="contactEmailLabel">อีเมล</div>
+                    <div class="text-sm font-semibold text-[#1b3236] group-hover:text-[#388087] transition-colors">
+                      phichaya5366@gmail.com</div>
+                  </div>
+                </a>
+
+                <a href="tel:+66941239599"
+                  class="flex items-center gap-3 p-3 rounded-xl hover:bg-[#F6F6F2] transition-colors group">
+                  <div
+                    class="w-9 h-9 rounded-xl bg-[#C2EDCE]/60 text-[#205232] flex items-center justify-center group-hover:scale-105 transition-transform">
+                    <i data-lucide="phone" class="w-4 h-4"></i>
+                  </div>
+                  <div>
+                    <div class="text-[11px] text-[#7E9599]" data-i18n="contactPhoneLabel">โทรศัพท์</div>
+                    <div class="text-sm font-semibold text-[#1b3236] group-hover:text-[#388087] transition-colors">+66
+                      94 123 9599</div>
+                  </div>
+                </a>
+
+                <div class="flex items-center gap-3 p-3 rounded-xl">
+                  <div class="w-9 h-9 rounded-xl bg-[#6FB3B8]/20 text-[#388087] flex items-center justify-center">
+                    <i data-lucide="map-pin" class="w-4 h-4"></i>
+                  </div>
+                  <div>
+                    <div class="text-[11px] text-[#7E9599]" data-i18n="contactLocLabel">ที่อยู่</div>
+                    <div class="text-sm font-semibold text-[#1b3236]" data-i18n="contactLocVal">กรุงเทพมหานคร, ประเทศไทย
+                      (10510)</div>
+                  </div>
+                </div>
+
+              </div>
+
+            </div>
+
+            <!-- Right Quick Form -->
+            <div class="md:col-span-7 bg-[#F6F6F2] p-6 sm:p-8 rounded-2xl border border-[#BADFE7]">
+              <form id="contactForm" onsubmit="handleContactSubmit(event)" class="space-y-4">
+                <div class="text-sm font-bold text-[#1b3236] mb-1 flex items-center gap-2">
+                  <i data-lucide="send" class="w-4 h-4 text-[#388087]"></i>
+                  <span data-i18n="formTitle">ส่งข้อความถึงฉัน</span>
+                </div>
+
+                <div>
+                  <label class="block text-xs font-semibold text-[#466266] mb-1" for="senderName"
+                    data-i18n="formNameLabel">ชื่อผู้ติดต่อ / องค์กร</label>
+                  <input type="text" id="senderName" required data-i18n-placeholder="formNamePlaceholder"
+                    placeholder="เช่น ฝ่ายบุคคล / ชื่อบริษัท"
+                    class="w-full px-4 py-2.5 rounded-xl border border-[#BADFE7] bg-white text-sm focus:outline-none focus:ring-2 focus:ring-[#388087] transition-all">
+                </div>
+
+                <div>
+                  <label class="block text-xs font-semibold text-[#466266] mb-1" for="senderEmail"
+                    data-i18n="formEmailLabel">ที่อยู่อีเมล</label>
+                  <input type="email" id="senderEmail" required data-i18n-placeholder="formEmailPlaceholder"
+                    placeholder="name@company.com"
+                    class="w-full px-4 py-2.5 rounded-xl border border-[#BADFE7] bg-white text-sm focus:outline-none focus:ring-2 focus:ring-[#388087] transition-all">
+                </div>
+
+                <div>
+                  <label class="block text-xs font-semibold text-[#466266] mb-1" for="messageText"
+                    data-i18n="formMsgLabel">ข้อความ</label>
+                  <textarea id="messageText" rows="3" required data-i18n-placeholder="formMsgPlaceholder"
+                    placeholder="สวัสดีคุณพิชญา ทางบริษัทมีความสนใจอยากพูดคุยเรื่องการฝึกงาน..."
+                    class="w-full px-4 py-2.5 rounded-xl border border-[#BADFE7] bg-white text-sm focus:outline-none focus:ring-2 focus:ring-[#388087] transition-all resize-none"></textarea>
+                </div>
+
+                <button type="submit"
+                  class="w-full py-3 rounded-xl bg-[#388087] text-white text-sm font-semibold hover:bg-[#2a646a] shadow-soft transition-all duration-300 flex items-center justify-center gap-2">
+                  <i data-lucide="mail" class="w-4 h-4"></i>
+                  <span data-i18n="formSubmitBtn">ส่งข้อความผ่านอีเมล</span>
+                </button>
+              </form>
+            </div>
+
+          </div>
+
+        </div>
+
+      </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="py-10 border-t border-[#BADFE7]/40 bg-white/40 text-center text-xs text-[#7E9599]">
+      <div class="max-w-7xl mx-auto px-6 flex flex-col sm:flex-row items-center justify-between gap-4">
+
+        <div class="flex items-center gap-2 text-sm font-bold text-[#388087]">
+          <span data-i18n="footerName">พิชญา มูหะหมัด</span>
+          <span class="text-[#7E9599] font-normal">• Portfolio</span>
+        </div>
+
+        <div class="flex items-center gap-6 text-[#466266]">
+          <a href="#home" class="hover:text-[#388087] transition-colors" data-i18n="navHome">หน้าแรก</a>
+          <a href="#about" class="hover:text-[#388087] transition-colors" data-i18n="navAbout">เกี่ยวกับฉัน</a>
+          <a href="#projects" class="hover:text-[#388087] transition-colors" data-i18n="navProjects">ผลงาน</a>
+          <a href="#skills" class="hover:text-[#388087] transition-colors" data-i18n="navSkills">ทักษะ</a>
+          <a href="#contact" class="hover:text-[#388087] transition-colors" data-i18n="navContact">ติดต่อ</a>
+        </div>
+
+        <div data-i18n="footerRights">
+          มหาวิทยาลัยวลัยลักษณ์ • สาขาเทคโนโลยีดิจิทัลทางการแพทย์
+        </div>
+
+      </div>
+    </footer>
+
+  </div>
+
+  <!-- TOAST NOTIFICATION CONTAINER -->
+  <div id="toast"
+    class="fixed bottom-6 right-6 z-50 transform translate-y-24 opacity-0 transition-all duration-300 pointer-events-none">
+    <div
+      class="bg-[#1b3236] text-white px-5 py-3 rounded-2xl shadow-2xl flex items-center gap-3 text-sm font-medium border border-[#388087]">
+      <i data-lucide="check-circle" class="w-5 h-5 text-[#C2EDCE]"></i>
+      <span id="toastMessage">คัดลอกอีเมลเรียบร้อยแล้ว!</span>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+
+</html>
